@@ -1,10 +1,10 @@
 "use client"
-import { motion, AnimatePresence, number } from 'framer-motion'
-import { style } from 'framer-motion/client';
-import { Activity, ArrowDownRight, ArrowUpRight, BarChart2, Bell, BookOpen, ChevronRight, DollarSign, Globe, Icon, PieChart, Plus, Search, ShoppingCart, TrendingUp, User, Zap } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion'
+import { Activity, X,Menu, ArrowDownRight, ArrowUpRight, BarChart2, Bell, BookOpen, ChevronRight, DollarSign, Globe, PieChart, Plus, Search, ShoppingCart, TrendingUp, User, Zap } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react'
-import { text } from 'stream/consumers';
+import Link from 'next/link';
+
 
 const fadeninup = {
     initial: { opacity: 0, y: 20 },
@@ -14,7 +14,7 @@ const fadeninup = {
 }
 const Header = () => {
     const [ismenuopen, setismenuopen] = useState(false);
-    const [notification, setnotification] = useState(3)
+    const [notification] = useState(3);
     return (
         <motion.header{...fadeninup} className='flex justify-between items-center p-4 bg-gray-900'>
             <div className='flex items-center space-x-8'>
@@ -24,19 +24,19 @@ const Header = () => {
                 <nav className='hidden md:block'>
                     <ul className='flex space-x-4 '>
                         <li>
-                            <a href="/" className='text-blue-500 hover:text-blue-400 transition-colors font-semibold flex items-center'>
+                            <Link href="/" className='text-blue-500 hover:text-blue-400 transition-colors font-semibold flex items-center'>
                                 <Zap className='mr-1' size={16} />Explore
-                            </a>
+                            </Link>
                         </li>
                         <li>
-                            <a href="/" className='text-blue-500  hover:text-blue-400 transition-colors font-semibold flex items-center'>
+                            <Link href="/" className='text-blue-500  hover:text-blue-400 transition-colors font-semibold flex items-center'>
                                 <Globe className='mr-1' size={16} />Investments
-                            </a>
+                            </Link>
                         </li>
                         <li>
-                            <a href="/" className='text-blue-500  hover:text-blue-400 transition-colors font-semibold flex items-center'>
+                            <Link href="/" className='text-blue-500  hover:text-blue-400 transition-colors font-semibold flex items-center'>
                                 <BookOpen className='mr-1' size={16} />Learn
-                            </a>
+                            </Link>
                         </li>
                     </ul>
                 </nav>
@@ -68,6 +68,67 @@ const Header = () => {
                 </motion.div>
                 <motion.div whileHover={{ scale: 1.05 }}><User className='text-gray-300 hover:text-blue-500 transition-colors cursor-pointer' /></motion.div>
             </div>
+            <div className="md:hidden">
+                <motion.button
+                    onClick={() => setismenuopen(!ismenuopen)}
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                >
+                    {ismenuopen ? <X /> : <Menu />}
+                </motion.button>
+            </div>
+            <AnimatePresence>
+                {ismenuopen && (
+                    <motion.div
+                        initial={{ opacity: 0, x: "100%" }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: "100%" }}
+                        transition={{ type: "tween" }}
+                        className="fixed top-0 right-0 h-full w-64 bg-gray-800 p-4 z-50"
+                    >
+                        <motion.button
+                            onClick={() => setismenuopen(false)}
+                            className="absolute top-4 right-4"
+                            whileHover={{ scale: 1.1 }}
+                            whileTap={{ scale: 0.9 }}
+                        >
+                            <X />
+                        </motion.button>
+                        <nav className="mt-8">
+                            <ul className="space-y-4">
+                                <li>
+                                    <a
+                                        href="#"
+                                        className="text-blue-500 font-semibold flex items-center"
+                                    >
+                                        <Zap className="mr-2" size={16} />
+                                        Explore
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#"
+                                        className="text-gray-300 hover:text-blue-500 transition-colors flex items-center"
+                                    >
+                                        <Globe className="mr-2" size={16} />
+                                        Investments
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#"
+                                        className="text-gray-300 hover:text-blue-500 transition-colors flex items-center"
+                                    >
+                                        <BookOpen className="mr-2" size={16} />
+                                        Learn
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </nav>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </motion.header>
     )
 }
@@ -130,8 +191,8 @@ const Marketindices = () => {
                 <motion.div
                     key={index.name}
                     whileHover={{ scale: 1.05 }}
-                    whileTap={{scale:0.95}}
-                    onClick={()=>router.push(`dashboard/${index.name}`)}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => router.push(`dashboard/${index.name}`)}
                     className='bg-gray-800 p-4 rounded-lg shadow-lg hover:shadow-xl transition-shadow cursor-pointer'>
                     <h3 className='font-semibold text-gray-300'>{index.name}</h3>
                     <div className='flex items-center space-x-2'>

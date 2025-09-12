@@ -1,10 +1,9 @@
 "use client"
-import Image from "next/image";
-import { div, p, section } from "framer-motion/client"
-import { Children, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight, BarChart2, Bell, Book, Globe, Menu, PieChart, Shield, TrendingUp, X, Zap } from "lucide-react";
 import { motion, useInView } from "framer-motion";
-//import Router from "next/navigation";
+
+
 import { useRouter } from "next/navigation";
 const AnimatedSection = ({ children }: any) => {
   const ref = useRef(null)
@@ -55,15 +54,15 @@ const FeatureBox = ({ icon, title, description, delay }: any) => {
       </motion.button>
       <motion.div
         className="absolute inset-0 bg-blue-600 opacity-0"
-        animate={{opacity:ishover?0.1:0}}
-        transition={{duration:0.3}}
+        animate={{ opacity: ishover ? 0.1 : 0 }}
+        transition={{ duration: 0.3 }}
 
       />
     </motion.div>
   );
 };
 export default function Home() {
-  const router=useRouter()
+  const router = useRouter()
   const containeref = useRef(null)
   const tradingFeatures = [
     {
@@ -138,9 +137,9 @@ export default function Home() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           className="hidden md:block bg-blue-600 text-white px-6 py-2 rounded-md cursor-pointer hover:bg-blue-700 transition-colors transform hover:scale-105"
-          onClick={()=>router.push('/dashboard')}
-          >
-        
+          onClick={() => router.push('/dashboard')}
+        >
+
           Start Trading
         </motion.button>
         <motion.button
@@ -174,7 +173,9 @@ export default function Home() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              <button className="w-full bg-blue-600 text-white px-6 py-2 rounded-md cursor-pointer hover:bg-blue-700 transition-colors transform hover:scale-105">
+              <button
+                onClick={() => router.push('/dashboard')}
+                className="w-full bg-blue-600 text-white px-6 py-2 rounded-md cursor-pointer hover:bg-blue-700 transition-colors transform hover:scale-105">
                 Start Trading
               </button>
             </motion.li>
@@ -225,7 +226,10 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
                 className="bg-gray-800 p-8 rounded-2xl shadow-2xl transform hover:scale-105 transition-transform duration-300 relative overflow-hidden group">
-                <img className="w-full rounded-xl" src="https://i.ibb.co/C1jWyk9/1.jpg" alt="trading platform screenshot" />
+                <img
+                  className="w-full rounded-xl"
+                  src="https://i.ibb.co/C1jWyk9/1.jpg"
+                  alt="trading platform screenshot" />
                 < motion.div whileHover={{ opacity: 0.2 }} className=" absolute inset-0 bg-blue-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300" />
               </motion.div>
             </div>

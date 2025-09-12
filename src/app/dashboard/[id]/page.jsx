@@ -2,9 +2,10 @@
 
 import React, { use,useState, useEffect, useMemo } from "react";
 import { useParams } from "next/navigation";
-import { motion } from "framer-motion";
+import { motion ,AnimatePresence} from "framer-motion";
 import {
   Zap,
+  X,
   Globe,
   BookOpen,
   Search,
@@ -18,6 +19,8 @@ import {
   Clock,
   DollarSign,
   BarChart2,
+  Link,
+  Menu
 } from "lucide-react";
 import { Chart } from "react-google-charts";
 import page from "../page";
@@ -31,21 +34,23 @@ const fadeInUp = {
 
 
 const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [notification, setNotification] = useState(3);
-
+  
   return (
     <motion.header
       {...fadeInUp}
-      className="flex justify-between items-center p-4 bg-gray-900"
+      className="flex justify-between items-center p-4 bg-gray-900 text-white sticky top-0 z-10"
     >
       <div className="flex items-center space-x-8">
         <motion.span
-          whileHover={{ scale: 1.05 }}
+          onClick={() => router.push("/")}
           className="text-2xl font-bold text-blue-500"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
         >
           TradePro
         </motion.span>
-
         <nav className="hidden md:block">
           <ul className="flex space-x-4">
             <li>
@@ -75,19 +80,15 @@ const Header = () => {
           </ul>
         </nav>
       </div>
-
-
-      <div className="hidden md:flex items-center space-x-4">
-        <div className="relative">
-          <Search className="absolute left-3 top-2 text-gray-400" size={16} />
+      <div className="flex items-center space-x-4">
+        <div className="relative hidden md:block">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
           <input
             type="text"
-            placeholder="What are you looking for?"
-            className="pl-10 pr-4 py-2 bg-gray-800 rounded-full text-sm focus:outline focus:ring-2 focus:ring-blue-500"
+            placeholder="What are you looking for today?"
+            className="pl-10 pr-4 py-2 bg-gray-800 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
-
-
         <motion.div whileHover={{ scale: 1.05 }} className="relative cursor-pointer">
           <Bell className="text-gray-300 hover:text-blue-500 transition-colors" />
           {notification > 0 && (
@@ -101,32 +102,94 @@ const Header = () => {
             </motion.span>
           )}
         </motion.div>
-
-        <motion.div whileHover={{ scale: 1.05 }}>
-          <ShoppingCart className="text-gray-300 hover:text-blue-500 cursor-pointer" />
+        <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+          <ShoppingCart className="text-gray-300 hover:text-blue-500 cursor-pointer transition-colors" />
         </motion.div>
-
-        <motion.div whileHover={{ scale: 1.05 }}>
-          <User className="text-gray-300 hover:text-blue-500 cursor-pointer" />
+        <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+          <User className="text-gray-300 hover:text-blue-500 cursor-pointer transition-colors" />
+        </motion.div>
+        <motion.div
+          className="md:hidden"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          <Menu className="text-gray-300 hover:text-blue-500 cursor-pointer transition-colors" />
         </motion.div>
       </div>
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, x: "100%" }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: "100%" }}
+            transition={{ type: "tween" }}
+            className="fixed top-0 right-0 h-full w-64 bg-gray-800 p-4 z-50"
+          >
+            <motion.button
+              onClick={() => setIsMenuOpen(false)}
+              className="absolute top-4 right-4"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+            >
+              <X />
+            </motion.button>
+            <nav className="mt-8">
+              <ul className="space-y-4">
+                <li>
+                  <a
+                    href="#"
+                    className="text-blue-500 font-semibold flex items-center"
+                  >
+                    <Zap className="mr-2" size={16} />
+                    Explore
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="text-gray-300 hover:text-blue-500 transition-colors flex items-center"
+                  >
+                    <Globe className="mr-2" size={16} />
+                    Investments
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="text-gray-300 hover:text-blue-500 transition-colors flex items-center"
+                  >
+                    <BookOpen className="mr-1" size={16} /> Learn
+                  </a>
+                  </li>
+                
+              </ul>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 };
 
-
 const Breadcrumb = ({ stock }) => (
   <motion.div
     {...fadeInUp}
-    className="flex items-center space-x-2 ml-40 text-sm text-gray-400 my-4"
+    className="flex items-center space-x-2 text-sm text-gray-400 my-4"
   >
-    <a href="/" className="hover:text-blue-500">Home</a>
+    <a href="/" className="hover:text-blue-500">
+      Home
+    </a>
     <span>/</span>
-    <a href="/dashboard" className="hover:text-blue-500">Dashboard</a>
+    <a href="/dashboard" className="hover:text-blue-500">
+      Stocks
+    </a>
     <span>/</span>
     <span className="text-blue-500">{stock}</span>
   </motion.div>
 );
+
+
 const generateRandomData = (currentValue, points) => {
   const data = [["Time", "Low", "Open", "Close", "High"]];
 
