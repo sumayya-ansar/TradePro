@@ -25,7 +25,7 @@ const fadeninup = {
 
 }
 
-const Header = ({ darkMode }) => {
+const Header = ({ darkMode }: { darkMode: boolean }) => {
     const router = useRouter();
     const [ismenuopen, setismenuopen] = useState(false);
     const [notification] = useState(3);
@@ -227,7 +227,7 @@ const Header = ({ darkMode }) => {
     )
 }
 
-const Tabsection = ({ darkMode }) => {
+const Tabsection = ({ darkMode }: { darkMode: boolean }) => {
     const [activeTab, setactivetab] = useState("stocks");
 
     return (
@@ -279,7 +279,7 @@ const generaterandomvalues = (value: number) => {
     const percentagechange = (change / value) * 100;
     return { change, percentagechange };
 }
-const Marketindices = ({ darkMode }) => {
+const Marketindices = ({ darkMode }: { darkMode: boolean }) => {
     const router = useRouter();
     const [maketdata, setmarketdata] = useState([
         { name: "NIFTY50", values: 18256.85, change: 0, percentagechange: 0 },
@@ -377,7 +377,7 @@ const StockCard = ({
         </motion.div>
     )
 }
-const MostBought = ({ darkMode }) => (
+const MostBought = ({ darkMode }: { darkMode: boolean }) => (
     <motion.div {...fadeninup}
         className='my-8'
 
@@ -398,7 +398,7 @@ const MostBought = ({ darkMode }) => (
         </div>
     </motion.div>
 )
-const Productandtools = ({ darkMode }) => {
+const Productandtools = ({ darkMode }: { darkMode: boolean }) => {
     const products = [
         { name: "F&O", icon: BarChart2 },
         { name: "IPO", icon: DollarSign },
@@ -433,7 +433,7 @@ const Productandtools = ({ darkMode }) => {
 
     );
 };
-const Topgainer = ({ darkMode }) => (
+const Topgainer = ({ darkMode }: { darkMode: boolean }) => (
     <motion.div {...fadeninup}
         className='my-8'
 
@@ -456,7 +456,7 @@ const Topgainer = ({ darkMode }) => (
     </motion.div>
 
 );
-const TopByMarketCap = ({ darkMode }) => {
+const TopByMarketCap = ({ darkMode }: { darkMode: boolean }) => {
     const [expandedCompany, setExpandedCompany] = useState<string | null>(null);
 
     const companies = [
