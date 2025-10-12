@@ -535,7 +535,7 @@ const TopByMarketCap = ({ darkMode }) => {
 };
 
 
-const page = () => {
+const Page = () => {
     
     const { darkMode } = useDarkMode();
      const [loading, setLoading] = useState(true);
