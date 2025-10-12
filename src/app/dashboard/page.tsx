@@ -604,4 +604,4 @@ useEffect(() => {
     )
 }
 
-export default page
+export default Page;
