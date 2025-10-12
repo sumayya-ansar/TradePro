@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Facebook, Instagram, Linkedin, Send, Twitter, Youtube } from "lucide-react";
+import { AuthProvider } from "@/context/AuthContext";
+import FooterWrapper from "@/components/FooterWrapper"; 
+import Providers from "@/providers/Providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -118,18 +121,16 @@ const Footer = () => (
 );
 
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-        <Footer/>
+    <html lang="en" className="dark">
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <Providers>
+          <AuthProvider>
+            {children}
+            <FooterWrapper />
+          </AuthProvider>
+        </Providers>
       </body>
     </html>
   );

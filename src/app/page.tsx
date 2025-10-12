@@ -137,7 +137,7 @@ export default function Home() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           className="hidden md:block bg-blue-600 text-white px-6 py-2 rounded-md cursor-pointer hover:bg-blue-700 transition-colors transform hover:scale-105"
-          onClick={() => router.push('/dashboard')}
+          onClick={() => router.push('/login')}
         >
 
           Start Trading
@@ -201,6 +201,7 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.6 }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              onClick={() => router.push('/signup')}
               className="bg-blue-600 text-white px-8 py-4 rounded-md hover:bg-blue-700 text-xl transition-colors flex items-center mx-auto">Open free Account<ArrowRight className="ml-2" /></motion.button>
           </div>
         </AnimatedSection>
