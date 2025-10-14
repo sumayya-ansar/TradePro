@@ -177,9 +177,9 @@ const Header = ({ darkMode }) => {
         </nav>
       </div>
 
-      {/* Right: Search + Icons */}
+      
       <div className="flex items-center space-x-2 sm:space-x-3 md:space-x-4">
-        {/* Search */}
+  
         <div className="relative flex-grow w-32 sm:w-48 md:w-64">
 
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -193,7 +193,7 @@ const Header = ({ darkMode }) => {
           />
         </div>
 
-        {/* Notification */}
+        
         <motion.div whileHover={{ scale: 1.05 }} className="relative cursor-pointer">
           <Bell className="text-gray-300 hover:text-blue-500 transition-colors" />
           {notification > 0 && (
@@ -208,12 +208,12 @@ const Header = ({ darkMode }) => {
           )}
         </motion.div>
 
-        {/* Shopping Cart */}
+        
         <motion.div whileHover={{ scale: 1.05 }}>
           <ShoppingCart className="text-gray-300 hover:text-blue-500 transition-colors cursor-pointer" />
         </motion.div>
 
-        {/* User Dropdown */}
+        
         <motion.div whileHover={{ scale: 1.05 }} className="relative">
           <User
             className="text-gray-300 hover:text-blue-500 transition-colors cursor-pointer"
@@ -265,7 +265,7 @@ const Header = ({ darkMode }) => {
         </motion.div>
       </div>
 
-      {/* Mobile Menu Button */}
+      
       <div className="md:hidden ml-2">
         <motion.button
           onClick={() => setismenuopen(!ismenuopen)}
@@ -280,7 +280,7 @@ const Header = ({ darkMode }) => {
         </motion.button>
       </div>
 
-      {/* Mobile Slide Menu */}
+      
       <AnimatePresence>
         {ismenuopen && (
           <motion.div

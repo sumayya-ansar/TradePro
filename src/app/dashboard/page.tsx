@@ -98,9 +98,9 @@ const Header = ({ darkMode }: { darkMode: boolean }) => {
         </nav>
       </div>
 
-      {/* Right: Search + Icons */}
+      
       <div className="flex items-center space-x-2 sm:space-x-3 md:space-x-4">
-        {/* Search */}
+        
         <div className="relative flex-1 min-w-0 w-auto md:w-64">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
@@ -114,7 +114,7 @@ const Header = ({ darkMode }: { darkMode: boolean }) => {
           />
         </div>
 
-        {/* Notification */}
+        
         <motion.div whileHover={{ scale: 1.05 }} className="relative cursor-pointer">
           <Bell className="text-gray-300 hover:text-blue-500 transition-colors" />
           {notification > 0 && (
@@ -129,12 +129,12 @@ const Header = ({ darkMode }: { darkMode: boolean }) => {
           )}
         </motion.div>
 
-        {/* Shopping Cart */}
+        
         <motion.div whileHover={{ scale: 1.05 }}>
           <ShoppingCart className="text-gray-300 hover:text-blue-500 transition-colors cursor-pointer" />
         </motion.div>
 
-        {/* User Dropdown */}
+        
         <motion.div whileHover={{ scale: 1.05 }} className="relative">
           <User
             className="text-gray-300 hover:text-blue-500 transition-colors cursor-pointer"
@@ -186,7 +186,7 @@ const Header = ({ darkMode }: { darkMode: boolean }) => {
         </motion.div>
       </div>
 
-      {/* Mobile Menu Button */}
+      
       <div className="md:hidden ml-2">
         <motion.button
           onClick={() => setismenuopen(!ismenuopen)}
@@ -201,7 +201,7 @@ const Header = ({ darkMode }: { darkMode: boolean }) => {
         </motion.button>
       </div>
 
-      {/* Mobile Slide Menu */}
+      
       <AnimatePresence>
         {ismenuopen && (
           <motion.div
@@ -266,7 +266,7 @@ const Tabsection = ({ darkMode }: { darkMode: boolean }) => {
 
   return (
     <motion.div {...fadeninup} className="border-b border-gray-700">
-      {/* Tabs */}
+      
       <div className="container mx-auto px-4">
         <ul className="flex space-x-4 sm:space-x-6 md:space-x-8 overflow-x-auto scrollbar-hide py-2">
           {tabs.map((tab) => (
@@ -286,7 +286,7 @@ const Tabsection = ({ darkMode }: { darkMode: boolean }) => {
         </ul>
       </div>
 
-      {/* Tab Content */}
+      
       <div className="p-4 sm:p-6">
         {["stocks", "Mutual Funds", "ETFs", "Options"].includes(activeTab) && (
           <>
