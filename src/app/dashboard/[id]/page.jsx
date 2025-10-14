@@ -101,76 +101,99 @@ const fadeInUp = {
 };
 
 
-const Header = () => {
+const Header = ({ darkMode }) => {
   const router = useRouter();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [notification, setNotification] = useState(3);
+  const [ismenuopen, setismenuopen] = useState(false);
+  const [notification] = useState(3);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
   const menuItems = [
-          { name: "Profile", Icon: IdCard, path: "/profile" },
-          { name: "Settings", Icon: Settings, path: "/Settings" },
-      ];
+    { name: "Profile", Icon: IdCard, path: "/profile" },
+    { name: "Settings", Icon: Settings, path: "/Settings" },
+  ];
+
   const handleLogout = async () => {
     try {
       await signOut(auth);
-      router.push("/");
-    } catch (err) {
-      console.error("Logout failed:", err);
+      localStorage.clear();
+      sessionStorage.clear();
+
+
+      router.replace("/");
+
+
+    } catch (error) {
+      console.error("Logout failed:", error);
     }
   };
 
   return (
     <motion.header
       {...fadeInUp}
-      className="flex justify-between items-center p-4 bg-gray-900 text-white sticky top-0 z-10"
+      className="flex flex-wrap justify-between items-center p-3 md:p-4 bg-gray-900"
     >
-      <div className="flex items-center space-x-8">
+      {/* Left: Logo + Nav */}
+      <div className="flex items-center flex-shrink-0 space-x-2 sm:space-x-4 md:space-x-8">
+
         <motion.span
-          onClick={() => router.push("/")}
-          className="text-2xl font-bold text-blue-500"
           whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          className="font-bold text-blue-500 text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl flex-shrink-0 min-w-max"
         >
           TradePro
         </motion.span>
-        <nav className="hidden md:block">
-          <ul className="flex space-x-4">
+
+
+
+        <nav className="hidden md:flex flex-1 min-w-0">
+          <ul className="flex space-x-2 md:space-x-4">
             <li>
-              <a
+              <Link
                 href="/"
-                className="text-blue-500 hover:text-blue-400 transition-colors font-semibold flex items-center"
+                className="flex items-center text-blue-500 hover:text-blue-400 font-semibold transition-colors text-sm md:text-base"
               >
-                <Zap className="mr-1" size={16} /> Explore
-              </a>
+                <Zap className="mr-1" size={16} />
+                Explore
+              </Link>
             </li>
             <li>
-              <a
+              <Link
                 href="/"
-                className="text-blue-500 hover:text-blue-400 transition-colors font-semibold flex items-center"
+                className="flex items-center text-blue-500 hover:text-blue-400 font-semibold transition-colors text-sm md:text-base"
               >
-                <Globe className="mr-1" size={16} /> Investments
-              </a>
+                <Globe className="mr-1" size={16} />
+                Investments
+              </Link>
             </li>
             <li>
-              <a
+              <Link
                 href="/"
-                className="text-blue-500 hover:text-blue-400 transition-colors font-semibold flex items-center"
+                className="flex items-center text-blue-500 hover:text-blue-400 font-semibold transition-colors text-sm md:text-base"
               >
-                <BookOpen className="mr-1" size={16} /> Learn
-              </a>
+                <BookOpen className="mr-1" size={16} />
+                Learn
+              </Link>
             </li>
           </ul>
         </nav>
       </div>
-      <div className="flex items-center space-x-4">
-        <div className="relative ">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+
+      {/* Right: Search + Icons */}
+      <div className="flex items-center space-x-2 sm:space-x-3 md:space-x-4">
+        {/* Search */}
+        <div className="relative flex-grow w-32 sm:w-48 md:w-64">
+
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
             type="text"
-            placeholder="What are you looking for today?"
-            className="pl-10 pr-4 py-2 bg-gray-800 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Search"
+            className={`pl-10 pr-3 py-1.5 rounded-full text-xs sm:text-sm w-full focus:outline-none focus:ring-2 focus:ring-blue-500 ${darkMode
+              ? "bg-gray-800 text-gray-200 placeholder-gray-400"
+              : "bg-gray-200 text-gray-900 placeholder-gray-500"
+              }`}
           />
         </div>
+
+        {/* Notification */}
         <motion.div whileHover={{ scale: 1.05 }} className="relative cursor-pointer">
           <Bell className="text-gray-300 hover:text-blue-500 transition-colors" />
           {notification > 0 && (
@@ -178,24 +201,24 @@ const Header = () => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
-              className="absolute -top-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center"
+              className="absolute -top-1 right-0 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center"
             >
               {notification}
             </motion.span>
           )}
         </motion.div>
-        <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-          <ShoppingCart className="text-gray-300 hover:text-blue-500 cursor-pointer transition-colors" />
+
+        {/* Shopping Cart */}
+        <motion.div whileHover={{ scale: 1.05 }}>
+          <ShoppingCart className="text-gray-300 hover:text-blue-500 transition-colors cursor-pointer" />
         </motion.div>
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          className="relative"
-        >
+
+        {/* User Dropdown */}
+        <motion.div whileHover={{ scale: 1.05 }} className="relative">
           <User
             className="text-gray-300 hover:text-blue-500 transition-colors cursor-pointer"
             onClick={() => setIsDropdownOpen((prev) => !prev)}
           />
-
           {isDropdownOpen && (
             <motion.div
               onMouseEnter={() => setIsDropdownOpen(true)}
@@ -204,11 +227,12 @@ const Header = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-
-              className="absolute right-0 mt-2 h-72 w-80 bg-gray-800 rounded-lg hover:bg-blue-500 shadow-md z-50 overflow-y-auto">
-              <ul className=" space-y-3">
+              className="absolute right-0 mt-2 w-56 sm:w-64 bg-gray-800 rounded-lg shadow-md z-50 overflow-y-auto max-h-72"
+            >
+              <ul className="space-y-3">
                 {menuItems.map((item, index) => (
-                  <motion.li key={index}
+                  <motion.li
+                    key={index}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -221,7 +245,6 @@ const Header = () => {
                       <span>{item.name}</span>
                     </button>
                   </motion.li>
-
                 ))}
                 <motion.li
                   initial={{ opacity: 0, x: -20 }}
@@ -237,35 +260,38 @@ const Header = () => {
                   </button>
                 </motion.li>
               </ul>
-
-
             </motion.div>
-
-
           )}
-
-
-        </motion.div>
-        <motion.div
-          className="md:hidden"
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-        >
-          <Menu className="text-gray-300 hover:text-blue-500 cursor-pointer transition-colors" />
         </motion.div>
       </div>
+
+      {/* Mobile Menu Button */}
+      <div className="md:hidden ml-2">
+        <motion.button
+          onClick={() => setismenuopen(!ismenuopen)}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+        >
+          {ismenuopen ? (
+            <X className={`${darkMode ? "text-gray-300" : "text-white"}`} />
+          ) : (
+            <Menu className={`${darkMode ? "text-gray-300" : "text-white"}`} />
+          )}
+        </motion.button>
+      </div>
+
+      {/* Mobile Slide Menu */}
       <AnimatePresence>
-        {isMenuOpen && (
+        {ismenuopen && (
           <motion.div
             initial={{ opacity: 0, x: "100%" }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ type: "tween" }}
-            className="fixed top-0 right-0 h-full w-64 bg-gray-800 p-4 z-50"
+            className="fixed top-0 right-0 h-full w-4/5 max-w-xs bg-gray-800 p-4 z-50"
           >
             <motion.button
-              onClick={() => setIsMenuOpen(false)}
+              onClick={() => setismenuopen(false)}
               className="absolute top-4 right-4"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
@@ -275,32 +301,23 @@ const Header = () => {
             <nav className="mt-8">
               <ul className="space-y-4">
                 <li>
-                  <a
-                    href="#"
-                    className="text-blue-500 font-semibold flex items-center"
-                  >
+                  <a href="#" className="text-blue-500 font-semibold flex items-center">
                     <Zap className="mr-2" size={16} />
                     Explore
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="text-gray-300 hover:text-blue-500 transition-colors flex items-center"
-                  >
+                  <a href="#" className="text-gray-300 hover:text-blue-500 transition-colors flex items-center">
                     <Globe className="mr-2" size={16} />
                     Investments
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="text-gray-300 hover:text-blue-500 transition-colors flex items-center"
-                  >
-                    <BookOpen className="mr-1" size={16} /> Learn
+                  <a href="#" className="text-gray-300 hover:text-blue-500 transition-colors flex items-center">
+                    <BookOpen className="mr-2" size={16} />
+                    Learn
                   </a>
                 </li>
-
               </ul>
             </nav>
           </motion.div>
@@ -309,6 +326,7 @@ const Header = () => {
     </motion.header>
   );
 };
+
 
 const Breadcrumb = ({ stock }) => (
   <motion.div
@@ -343,7 +361,7 @@ const generateRandomData = (currentValue, points) => {
   return data;
 };
 
-const StockChart = ({ stock,darkMode }) => {
+const StockChart = ({ stock, darkMode }) => {
   const [timeRange, setTimeRange] = useState("5M");
   const [data, setData] = useState(generateRandomData(425371, 5));
   const [currentValue, setCurrentValue] = useState(425371);
@@ -412,13 +430,13 @@ const StockChart = ({ stock,darkMode }) => {
   );
 
   return (
-    <motion.div {...fadeInUp} className={`${darkMode?"bg-gray-800":"bg-gray-200"} p-6 rounded-lg shadow-lg my-6`}>
+    <motion.div {...fadeInUp} className={`${darkMode ? "bg-gray-800" : "bg-gray-200"} p-6 rounded-lg shadow-lg my-6`}>
 
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
         <div>
-          <h2 className={`text-2xl font-bold ${darkMode?"text-white":"text-black"} `}>{stock}</h2>
+          <h2 className={`text-2xl font-bold ${darkMode ? "text-white" : "text-black"} `}>{stock}</h2>
           <div className="flex items-center space-x-2">
-            <span className={`text-3xl font-bold ${darkMode?"text-white":"text-gray-600"}`} >{currentValue.toFixed(2)}</span>
+            <span className={`text-3xl font-bold ${darkMode ? "text-white" : "text-gray-600"}`} >{currentValue.toFixed(2)}</span>
             <motion.span
               className={`flex items-center ${change.value >= 0 ? "text-green-500" : "text-red-500"
                 }`}
@@ -472,7 +490,7 @@ const StockChart = ({ stock,darkMode }) => {
             key={range}
             onClick={() => setTimeRange(range)}
             className={`text-sm flex items-center ${timeRange === range
-              ? "text-blue-500" : "text-gray-300"}
+              ? "text-blue-500" : "text-gray-500"}
                 hover:text-blue-500 transition-colo`}
           >
             {""}
@@ -481,9 +499,17 @@ const StockChart = ({ stock,darkMode }) => {
         ))}
       </div>
       {showPortfolioForm && selectedStock && (
-        <div className={`fixed inset-0 flex items-center justify-center ${darkMode?"bg-gray-900":"bg-white" } bg-opacity-50 z-50`}>
-          <div className={`${darkMode?"bg-gray-800":"bg-gray-200"} p-6 rounded-lg shadow-lg w-1/2 h-1/2`}>
-            <h3 className="text-xl font-semibold mb-4">
+        <div
+          className={`fixed inset-0 flex items-center justify-center bg-opacity-50 z-50 ${darkMode ? "bg-gray-900" : "bg-white"
+            }`}
+        >
+          <div
+            className={`p-6 rounded-lg shadow-lg 
+                  w-11/12 max-w-md 
+                  h-auto max-h-[90vh] overflow-y-auto
+                  ${darkMode ? "bg-gray-800" : "bg-gray-200"}`}
+          >
+            <h3 className="text-xl font-semibold mb-4 text-center">
               Add {selectedStock.symbol} to Portfolio
             </h3>
 
@@ -493,49 +519,54 @@ const StockChart = ({ stock,darkMode }) => {
                 const formData = new FormData(e.currentTarget);
                 const qty = Number(formData.get("quantity"));
                 const price = selectedStock.price;
-                // 👉 Call portfolio handler here
+
                 handleAddToPortfolio(selectedStock.symbol, qty, price);
+
 
                 setShowPortfolioForm(false);
                 setSelectedStock(null);
               }}
               className="space-y-4"
             >
-              {/* Quantity */}
               <div>
-                <label className={`block ${darkMode?" text-gray-300":"text-black"} mb-1`}>Quantity</label>
+                <label className={`block mb-1 ${darkMode ? "text-gray-300" : "text-black"}`}>
+                  Quantity
+                </label>
                 <input
                   type="number"
                   name="quantity"
                   required
                   min="1"
-                  className={`w-full px-3 py-2 rounded-md ${darkMode?"bg-gray-700  text-white":"bg-gray-50 text-black"}  focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                  className={`w-full px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${darkMode ? "bg-gray-700 text-white" : "bg-gray-50 text-black"
+                    }`}
                 />
               </div>
 
-              {/* Buy Price */}
-              <div className="mb-4">
-                <label className={`block ${darkMode?"text-gray-300":"text-black"}  mb-1`}>Current Price</label>
+              <div>
+                <label className={`block mb-1 ${darkMode ? "text-gray-300" : "text-black"}`}>
+                  Current Price
+                </label>
                 <input
                   type="number"
                   value={selectedStock?.price ?? ""}
                   readOnly
-                  className={`w-full px-3 py-2 ${darkMode?"bg-gray-700  text-gray-400":"bg-gray-50 text-black"}  rounded-md`}
+                  className={`w-full px-3 py-2 rounded-md ${darkMode ? "bg-gray-700 text-gray-400" : "bg-gray-50 text-black"
+                    }`}
                 />
               </div>
 
-              {/* Actions */}
-              <div className="flex justify-end space-x-3">
+              <div className="flex flex-col sm:flex-row justify-end sm:space-x-3 space-y-2 sm:space-y-0">
                 <button
                   type="button"
                   onClick={() => setShowPortfolioForm(false)}
-                  className={`px-4 py-2 w-20 ${darkMode?"bg-gray-700":"bg-gray-50"}  hover:bg-gray-500 rounded-md`}
+                  className={`px-4 py-2 w-full sm:w-24 rounded-md ${darkMode ? "bg-gray-700 hover:bg-gray-600" : "bg-gray-50 hover:bg-gray-300"
+                    }`}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-green-700 w-20 hover:bg-green-500 rounded-md"
+                  className="px-4 py-2 w-full sm:w-24 bg-green-700 hover:bg-green-500 rounded-md text-white"
                 >
                   Save
                 </button>
@@ -544,10 +575,11 @@ const StockChart = ({ stock,darkMode }) => {
           </div>
         </div>
       )}
+
     </motion.div>
   );
 };
-const OptionsTable = ({ stock,darkMode }) => {
+const OptionsTable = ({ stock, darkMode }) => {
   const [options, setOptions] = useState([
     {
       strike: 25400,
@@ -598,15 +630,15 @@ const OptionsTable = ({ stock,darkMode }) => {
   return (
     <motion.div
       {...fadeInUp}
-      className={`${darkMode?"bg-gray-800":"bg-gray-200"} p-6 rounded-lg shadow-lg my-6 overflow-x-auto`}
+      className={`${darkMode ? "bg-gray-800" : "bg-gray-200"} p-6 rounded-lg shadow-lg my-6 overflow-x-auto`}
     >
-      <h3 className={`${darkMode? "text-white":"text-black"}text-xl font-bold mb-4 flex items-center`}>
+      <h3 className={`${darkMode ? "text-white" : "text-black"}text-xl font-bold mb-4 flex items-center`}>
         <DollarSign size={24} className="mr-2" />
         Top {stock} Options
       </h3>
       <table className="w-full text-left">
         <thead>
-          <tr className={`${darkMode?"text-gray-400":"text-gray-900"} border-b border-gray-700`}>
+          <tr className={`${darkMode ? "text-gray-400" : "text-gray-900"} border-b border-gray-700`}>
             <th className="py-2">Strike</th>
             <th className="py-2">Call</th>
             <th className="py-2">Put</th>
@@ -621,9 +653,9 @@ const OptionsTable = ({ stock,darkMode }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
             >
-              <td className={`py-2 ${darkMode?"text-white":"text-gray-700"}`}>{option.strike}</td>
+              <td className={`py-2 ${darkMode ? "text-white" : "text-gray-700"}`}>{option.strike}</td>
               <td className="py-2">
-                <div className={`${darkMode?"text-white":"text-black"}`}>{option.callPrice.toFixed(2)}</div>
+                <div className={`${darkMode ? "text-white" : "text-black"}`}>{option.callPrice.toFixed(2)}</div>
                 <motion.div
                   className={
                     option.callChange >= 0 ? "text-green-500" : "text-red-500"
@@ -641,7 +673,7 @@ const OptionsTable = ({ stock,darkMode }) => {
                 </motion.div>
               </td>
               <td className="py-2">
-                <div className={`${darkMode?"text-white":"text-black"}`}>{option.putPrice.toFixed(2)}</div>
+                <div className={`${darkMode ? "text-white" : "text-black"}`}>{option.putPrice.toFixed(2)}</div>
                 <motion.div
                   className={
                     option.putChange >= 0 ? "text-green-500" : "text-red-500"
@@ -665,7 +697,7 @@ const OptionsTable = ({ stock,darkMode }) => {
     </motion.div>
   );
 };
-const OpenInterest = ({darkMode}) => {
+const OpenInterest = ({ darkMode }) => {
   const [oiData, setOiData] = useState({
     totalPutOI: 3513795,
     putCallRatio: 0.99,
@@ -689,9 +721,9 @@ const OpenInterest = ({darkMode}) => {
   return (
     <motion.div
       {...fadeInUp}
-      className={`${darkMode?"bg-gray-800":"bg-gray-200"} p-6 rounded-lg shadow-lg py-6`}
+      className={`${darkMode ? "bg-gray-800" : "bg-gray-200"} p-6 rounded-lg shadow-lg py-6`}
     >
-      <h3 className={`text-xl font-bold ${darkMode?" text-white":"text-black"} mb-4 flex items-center`}>
+      <h3 className={`text-xl font-bold ${darkMode ? " text-white" : "text-black"} mb-4 flex items-center`}>
         <BarChart2 size={24} className="mr-2" />
         Open Interest (OI)
       </h3>
@@ -701,8 +733,8 @@ const OpenInterest = ({darkMode}) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
         >
-          <div className={`${darkMode?"text-gray-400":"text-gray-800"}`}>Total Put OI</div>
-          <div className={`${darkMode?"text-white":"text-blue-600" } text-xl font-bold`}>
+          <div className={`${darkMode ? "text-gray-400" : "text-gray-800"}`}>Total Put OI</div>
+          <div className={`${darkMode ? "text-white" : "text-blue-600"} text-xl font-bold`}>
             {oiData.totalPutOI.toLocaleString()}
           </div>
         </motion.div>
@@ -711,8 +743,8 @@ const OpenInterest = ({darkMode}) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
         >
-          <div className={`${darkMode?"text-gray-400":"text-gray-800"}`}>Put/Call ratio</div>
-          <div className={`${darkMode?"text-white":"text-blue-600" } text-xl font-bold`}>
+          <div className={`${darkMode ? "text-gray-400" : "text-gray-800"}`}>Put/Call ratio</div>
+          <div className={`${darkMode ? "text-white" : "text-blue-600"} text-xl font-bold`}>
             {oiData.putCallRatio.toFixed(2)}
           </div>
         </motion.div>
@@ -721,8 +753,8 @@ const OpenInterest = ({darkMode}) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <div className={`${darkMode?"text-gray-400":"text-gray-800"}`}>Total Call OI</div>
-          <div className={`${darkMode?"text-white":"text-blue-600" } text-xl font-bold`}>
+          <div className={`${darkMode ? "text-gray-400" : "text-gray-800"}`}>Total Call OI</div>
+          <div className={`${darkMode ? "text-white" : "text-blue-600"} text-xl font-bold`}>
             {oiData.totalCallOI.toLocaleString()}
           </div>
         </motion.div>
@@ -770,19 +802,19 @@ export default function GrowwNIFTY50Page() {
   }
 
   return (
-    
+
 
     <ProtectedRoute>
-      
+
       <div className={`min-h-screen ${darkMode ? "bg-gray-900 text-gray-300" : "bg-white text-gray-900"}`}>
 
 
-        <Header />
+        <Header darkMode={darkMode} />
         <main className="container mx-auto px-4">
           <Breadcrumb stock={stockId} />
-          <StockChart stock={stockId} darkMode={darkMode}/>
-          <OptionsTable stock={stockId} darkMode={darkMode}/>
-          <OpenInterest darkMode={darkMode}/>
+          <StockChart stock={stockId} darkMode={darkMode} />
+          <OptionsTable stock={stockId} darkMode={darkMode} />
+          <OpenInterest darkMode={darkMode} />
 
         </main>
       </div>

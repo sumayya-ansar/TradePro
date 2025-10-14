@@ -174,7 +174,7 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.4 }}
             >
               <button
-                onClick={() => router.push('/dashboard')}
+                onClick={() => router.push('/login')}
                 className="w-full bg-blue-600 text-white px-6 py-2 rounded-md cursor-pointer hover:bg-blue-700 transition-colors transform hover:scale-105">
                 Start Trading
               </button>
@@ -189,7 +189,11 @@ export default function Home() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-6xl font-bold mb-6"> Trade Smarter,Not Harder</motion.h1>
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-center px-4"
+            >
+              Trade Smarter, Not Harder
+            </motion.h1>
+
             <motion.p
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}

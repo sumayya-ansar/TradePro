@@ -88,8 +88,8 @@ export default function PortfolioPage() {
   }, []);
 
   return (
-    <div className={`p-4 ${darkMode?" bg-gray-900":"bg-white"} min-h-screen text-white`}>
-      <h2 className="text-2xl font-bold mb-4 text-center md:text-left">💼 My Portfolio</h2>
+    <div className={`p-4 ${darkMode?" bg-gray-900":"bg-white"} min-h-screen `}>
+      <h2 className={`${darkMode?"text-white":"text-black"}text-2xl font-bold mb-4 text-center md:text-left`}>💼 My Portfolio</h2>
 
       {loading && <p>Loading your portfolio...</p>}
       {error && <p className="text-red-400">{error}</p>}
@@ -140,30 +140,30 @@ export default function PortfolioPage() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="bg-gray-800 p-4 rounded-lg shadow-md flex flex-col"
+                className={`${darkMode?"bg-gray-800 ":"bg-gray-200 border border-black"} p-4 rounded-lg shadow-md flex flex-col`}
               >
                 <div className="flex justify-between mb-2 items-center">
-                  <span className="font-semibold text-lg">{item.symbol}</span>
+                  <span className={`${darkMode?"text-gray-200":"text-black"}font-semibold text-lg`}>{item.symbol}</span>
                   <span className={item.profitLoss >= 0 ? "text-green-400 font-bold" : "text-red-400 font-bold"}>
                     ₹{item.profitLoss.toFixed(2)}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-2 text-sm text-gray-300">
+                <div className={`grid grid-cols-2 gap-2 text-sm ${darkMode?"text-gray-200":"text-black"}`}>
                   <div>
                     <span className="block">Quantity</span>
-                    <span className="text-white">{item.quantity}</span>
+                    <span className={`${darkMode?"text-white":"text-black"}`}>{item.quantity}</span>
                   </div>
                   <div>
                     <span className="block">Buy Price</span>
-                    <span className="text-white">₹{item.price.toFixed(2)}</span>
+                    <span className={`${darkMode?"text-white":"text-black"}`}>₹{item.price.toFixed(2)}</span>
                   </div>
                   <div>
                     <span className="block">Current</span>
-                    <span className="text-white">₹{item.currentPrice.toFixed(2)}</span>
+                    <span className={`${darkMode?"text-white":"text-black"}`}>₹{item.currentPrice.toFixed(2)}</span>
                   </div>
                   <div>
                     <span className="block">Total Value</span>
-                    <span className="text-white">₹{(item.currentPrice * item.quantity).toFixed(2)}</span>
+                    <span className={`${darkMode?"text-white":"text-black"}`}>₹{(item.currentPrice * item.quantity).toFixed(2)}</span>
                   </div>
                 </div>
               </motion.div>
